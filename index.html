@@ -1,360 +1,270 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Cel Rick D Almario - Developer & Tech Support</title>
-  <meta name="description" content="Robotics | Computer Vision | PC Troubleshooting | Face Emotion Detection">
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cel Rick D Almario | Robotics, computer vision and PC repair</title>
+  <meta name="description" content="Cel Rick D Almario of Laguna, Philippines builds ESP32 robots, trains computer vision models, and repairs and upgrades PCs.">
+  <script>try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <!-- Scroll Progress Bar -->
-  <div class="scroll-progress"></div>
-  <!-- Starfield Background -->
-  <div class="starfield" id="starfield"></div>
-  <!-- Navigation -->
-  <nav class="navbar">
-    <div class="nav-container">
-      <a href="#" class="nav-logo">Cel Rick</a>
-      <ul class="nav-menu">
-        <li><a href="#home" class="nav-link">Home</a></li>
-        <li><a href="#about" class="nav-link">About</a></li>
-        <li><a href="#projects" class="nav-link">Projects</a></li>
-        <li><a href="#dataset" class="nav-link">Dataset</a></li>
-        <li><a href="#skills" class="nav-link">Skills</a></li>
-        <li><a href="#services" class="nav-link">Troubleshooting</a></li>
-        <li><a href="#certifications" class="nav-link">Certifications</a></li>
-        <li><a href="#badges" class="nav-link">Badges</a></li>
-        <li><a href="#contact" class="nav-link">Contact</a></li>
-      </ul>
-      <div class="hamburger">
-        <span class="bar"></span>
-        <span class="bar"></span>
-        <span class="bar"></span>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="#top" class="logo">Cel Rick</a>
+      <nav id="nav" aria-label="Main">
+        <a href="#projects">Projects</a>
+        <a href="#dataset">Dataset</a>
+        <a href="#about">About</a>
+        <a href="#repair">PC repair</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to dark theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+        </button>
+        <button type="button" class="menu-btn" id="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
       </div>
     </div>
-  </nav>
-  <!-- Hero Section -->
-  <section id="home" class="hero">
-    <div class="hero-content">
-      <h1>Hi, I'm <span>Cel Rick D Almario</span></h1>
-      <p>Robotics | Computer Vision | PC Troubleshooting | Vibe Coding</p>
-      <div class="hero-btns">
-        <a href="#projects" class="btn-primary">View Projects</a>
-        <button class="btn-secondary" id="view-cv-btn" aria-label="Unlock and Download CV">Download CV</button>
+  </header>
+
+  <main id="main">
+    <section class="wrap hero" id="top">
+      <div class="hero-copy">
+        <h1><span>I build robots,</span> <span>train vision models</span> <span>and fix PCs.</span></h1>
+        <p>I’m Cel Rick D Almario, also known as Kuya Cel, from Laguna, Philippines.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#projects">See my projects</a>
+          <a class="btn" href="#contact">Message me</a>
+          <button type="button" class="text-link" id="view-cv-btn">Download CV</button>
+        </div>
       </div>
-    </div>
-  </section>
-  <!-- About Section -->
-  <section id="about" class="section">
-    <h2>About Me</h2>
-    <div class="about-grid">
-      <img src="assets/img/profile.jpg" alt="Cel Rick D Almario" class="about-img"/>
+      <figure class="detect">
+        <img src="assets/web/profile.webp" width="1024" height="683" alt="Cel Rick speaking at a podium microphone with both hands raised" fetchpriority="high">
+        <span class="box" aria-hidden="true"><span class="box-label">Cel Rick</span></span>
+      </figure>
+    </section>
+
+    <section class="wrap section" id="projects">
+      <div class="section-head">
+        <h2>Featured projects</h2>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="ai" aria-pressed="false">AI and computer vision</button>
+          <button type="button" data-filter="robotics" aria-pressed="false">Robotics</button>
+        </div>
+      </div>
+      <div class="projects">
+        <article class="project" data-category="ai">
+          <img src="assets/web/project1.webp" width="1100" height="476" alt="SentiVision dashboard showing a live camera feed with a detection box and a sentiment chart" loading="lazy">
+          <div>
+            <h3>SentiVision</h3>
+            <p>Web-based real-time emotion and sentiment analysis from CCTV feeds in restaurants in Pila, Laguna. Detects 8+ emotions using a custom Roboflow dataset, with live charts and PDF reports.</p>
+            <ul class="tags" aria-label="Built with"><li>Flask</li><li>YOLOv8</li><li>RTSP</li><li>Chart.js</li><li>SQLite</li></ul>
+            <a class="text-link" href="https://github.com/iiCellxx/SentiVision" target="_blank" rel="noopener">View SentiVision code on GitHub</a>
+          </div>
+        </article>
+        <article class="project" data-category="ai">
+          <img src="assets/web/project3.webp" width="1100" height="494" alt="Fire detection dashboard showing a live camera feed, a detection chart and a fire alert" loading="lazy">
+          <div>
+            <h3>Fire Alarm System CV</h3>
+            <p>Real-time fire and smoke detection using YOLOv12, with live RTSP camera monitoring, instant visual and audio alerts, detection charts and database reporting. Built with Flask and OpenCV for 24/7 safety monitoring. Developed at Laguna State Polytechnic University, Sta. Cruz Campus.</p>
+            <ul class="tags" aria-label="Built with"><li>Flask</li><li>YOLOv12</li><li>RTSP</li><li>SQLite</li></ul>
+            <a class="text-link" href="https://github.com/iiCellxx/Fire-Alarm-System-Computer-Vision" target="_blank" rel="noopener">View Fire Alarm System CV code on GitHub</a>
+          </div>
+        </article>
+        <article class="project" data-category="robotics">
+          <img src="assets/web/project2.webp" width="615" height="432" alt="SiclonCyberBot, a small two-wheel drive robot with an angular black and grey body" loading="lazy">
+          <div>
+            <h3>SiclonCyberBot</h3>
+            <p>WiFi-controlled 2WD robot built on ESP32, with RemoteXY control and ultrasonic obstacle detection.</p>
+            <ul class="tags" aria-label="Built with"><li>ESP32</li><li>Arduino</li><li>RemoteXY</li><li>C++</li></ul>
+            <a class="text-link" href="https://github.com/iiCellxx/ESP32-Activity-Progress" target="_blank" rel="noopener">View SiclonCyberBot code on GitHub</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="dataset" id="dataset">
+      <div class="wrap dataset-grid">
+        <div>
+          <h2>A face emotion dataset I built</h2>
+          <p>Face Emotion Detection by Cel Rick D Almario is a public dataset on Roboflow. It has diverse facial expressions captured in real-world conditions, annotated for emotion classes such as happy, sad, angry and neutral.</p>
+          <a class="btn btn-mark" href="https://app.roboflow.com/cell-jff2n/face-emotion-detection-by-cel-rick-almario-zemk5/models" target="_blank" rel="noopener">View on Roboflow</a>
+        </div>
+        <dl class="facts">
+          <div><dt>Annotated images</dt><dd>10,000+</dd></div>
+          <div><dt>Emotion classes</dt><dd>7+</dd></div>
+          <div><dt>mAP@0.5</dt><dd>Above 0.85</dd></div>
+          <div><dt>Works with</dt><dd>YOLOv8, TensorFlow</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="wrap section about" id="about">
       <div class="about-text">
-        <p><strong>Kuya Cel</strong> – proud tech lover who builds ESP32 robots, trains AI on Roboflow, and fixes PCs. I help people with their tech needs and share my projects.</p>
-        <p>From OS installs to SSD upgrades, emotion AI datasets to live YOLOv8 detection – I do it all, and I teach it too.</p>
+        <h2>About me</h2>
+        <p>I’m a proud tech lover who builds ESP32 robots, trains AI on Roboflow and fixes PCs. I help people with their tech needs and share my projects.</p>
+        <p>From OS installs to SSD upgrades, emotion AI datasets to live YOLOv8 detection, I do it all, and I teach it too.</p>
       </div>
-    </div>
-  </section>
-  <!-- Projects Section -->
-  <section id="projects" class="section bg-dark">
-    <h2>Featured Projects</h2>
-    
-    <div class="filter-container">
-      <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn" data-filter="ai">AI & CV</button>
-      <button class="filter-btn" data-filter="robotics">Robotics</button>
-    </div>
+      <div class="skills"><div><h3>AI and computer vision</h3><ul><li>Python</li><li>YOLOv8 and v12</li><li>OpenCV</li><li>Roboflow</li><li>Flask</li></ul></div><div><h3>Robotics and hardware</h3><ul><li>ESP32</li><li>Arduino</li><li>RemoteXY</li><li>SSD and RAM upgrades</li></ul></div><div><h3>PC support</h3><ul><li>Windows and Linux</li><li>PC repair</li><li>Data recovery</li><li>Malware removal</li></ul></div><div><h3>Web and tools</h3><ul><li>JavaScript</li><li>Git</li><li>Vibe coding</li></ul></div></div>
+    </section>
 
-    <div class="projects-grid">
-      <!-- Project 1: SentiVision -->
-      <div class="project-card" data-category="ai">
-        <img src="assets/img/project1.png" alt="SentiVision Dashboard" loading="lazy"/>
-        <div class="project-info">
-          <h3>SentiVision</h3>
-          <p>Web-based real-time emotion & sentiment analysis from CCTV feeds in Pila, Laguna restaurants. Detects 8+ emotions using custom Roboflow dataset, with live charts and PDF reports.</p>
-          <div class="badges">
-            <span class="badge">Flask</span>
-            <span class="badge">YOLOv8</span>
-            <span class="badge">RTSP</span>
-            <span class="badge">Chart.js</span>
-            <span class="badge">SQLite</span>
+    <section class="repair" id="repair">
+      <div class="wrap section">
+        <div class="section-head">
+          <div>
+            <h2>PC repair and upgrades</h2>
+            <p>I fix, upgrade and optimize PCs. Fast, reliable and affordable.</p>
           </div>
-          <div class="project-links">
-            <a href="https://github.com/iiCellxx/SentiVision" target="_blank"><i class="fab fa-github"></i> Code</a>
-          </div>
+          <a class="btn btn-primary" href="mailto:almariocelrick@gmail.com?subject=PC%20repair%20request">Email me about your PC</a>
         </div>
+        <ul class="services"><li><h3>OS installation</h3><p>Clean install of Windows (7, 10, 11) or Linux (Ubuntu, Mint), with updates.</p></li><li><h3>OS cloning</h3><p>Move your old hard drive to a new SSD and keep your data.</p></li><li><h3>SSD and RAM upgrades</h3><p>An SSD for speed, more RAM for multitasking. I can bring the parts.</p></li><li><h3>Software and drivers</h3><p>Apps, drivers, browsers and antivirus, installed and set up.</p></li><li><h3>Microsoft Office setup</h3><p>Word, Excel and PowerPoint installed and ready to use with your license.</p></li><li><h3>Remote support</h3><p>I connect through TeamViewer and fix the problem while you watch.</p></li></ul>
       </div>
+    </section>
 
-      <!-- Project 2: Fire Alarm System Computer Vision -->
-      <div class="project-card" data-category="ai">
-        <img src="assets/img/project3.png" alt="Fire Alarm System" loading="lazy"/>
-        <div class="project-info">
-          <h3>Fire Alarm System CV</h3>
-          <p>AI-powered real-time fire and smoke detection system using YOLOv12 deep learning. Features live RTSP camera monitoring, instant visual/audio alerts, interactive detection charts, and comprehensive database reporting. Built with Python Flask and OpenCV for reliable 24/7 safety monitoring. Developed at Laguna State Polytechnic University - Sta. Cruz Campus.</p>
-          <div class="badges">
-            <span class="badge">Flask</span>
-            <span class="badge">YOLOv12</span>
-            <span class="badge">RTSP</span>
-            <span class="badge">SQLite</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/iiCellxx/Fire-Alarm-System-Computer-Vision" target="_blank"><i class="fab fa-github"></i> Code</a>
-          </div>
+    <section class="wrap section" id="certificates">
+      <div class="section-head">
+        <div>
+          <h2>Certificates</h2>
+          <p>Select a certificate to see it full size.</p>
         </div>
       </div>
+      <ul class="certs">
+        <li>
+          <a class="cert" href="assets/web/it-specialist-python-full.webp" data-title="IT Specialist: Python">
+            <span class="cert-frame"><img src="assets/web/it-specialist-python.webp" width="480" height="371" alt="" loading="lazy"></span>
+            <span class="cert-title">IT Specialist: Python</span>
+            <span class="cert-meta">Certiport, CertNexus, Pearson, April 30, 2026</span>
+          </a>
+        </li>
+        <li>
+          <a class="cert" href="assets/web/cert10-full.webp" data-title="Introduction to Extended Reality">
+            <span class="cert-frame"><img src="assets/web/cert10.webp" width="389" height="543" alt="" loading="lazy"></span>
+            <span class="cert-title">Introduction to Extended Reality</span>
+            <span class="cert-meta">DICT Region X, November 18, 2025</span>
+          </a>
+        </li>
+        <li>
+          <a class="cert" href="assets/web/cert9-full.webp" data-title="Data Privacy Awareness">
+            <span class="cert-frame"><img src="assets/web/cert9.webp" width="395" height="563" alt="" loading="lazy"></span>
+            <span class="cert-title">Data Privacy Awareness</span>
+            <span class="cert-meta">DICT Region X, November 17, 2025</span>
+          </a>
+        </li>
+        <li>
+          <a class="cert" href="assets/web/cert1-full.webp" data-title="CCS Robotics Competition">
+            <span class="cert-frame"><img src="assets/web/cert1.webp" width="480" height="370" alt="" loading="lazy"></span>
+            <span class="cert-title">CCS Robotics Competition</span>
+            <span class="cert-meta">CCS Department, July 30, 2025</span>
+          </a>
+        </li>
+        <li>
+          <a class="cert" href="assets/web/cert6-full.webp" data-title="Usage of AI in Higher Education for Faculty and Students">
+            <span class="cert-frame"><img src="assets/web/cert6.webp" width="480" height="367" alt="" loading="lazy"></span>
+            <span class="cert-title">Usage of AI in Higher Education for Faculty and Students</span>
+            <span class="cert-meta">Manila Central University, March 2025</span>
+          </a>
+        </li>
+        <li>
+          <a class="cert" href="assets/web/cert8-full.webp" data-title="AI Translations: The Current Trends in AI Translation for Linguistic Accuracy and Cross-Language Communication">
+            <span class="cert-frame"><img src="assets/web/cert8.webp" width="480" height="342" alt="" loading="lazy"></span>
+            <span class="cert-title">AI Translations: The Current Trends in AI Translation for Linguistic Accuracy and Cross-Language Communication</span>
+            <span class="cert-meta">University of San Jose-Recoletos, March 2025</span>
+          </a>
+        </li>
+        <li>
+          <a class="cert" href="assets/web/cert2-full.webp" data-title="Station Champion, Chicken Expert">
+            <span class="cert-frame"><img src="assets/web/cert2.webp" width="480" height="365" alt="" loading="lazy"></span>
+            <span class="cert-title">Station Champion, Chicken Expert</span>
+            <span class="cert-meta">McDonald’s Santa Cruz, September 2022</span>
+          </a>
+        </li>
+        <li>
+          <a class="cert" href="assets/web/cert3-full.webp" data-title="ROTC Summer Camp Training MS 3 CY 2023">
+            <span class="cert-frame"><img src="assets/web/cert3.webp" width="480" height="366" alt="" loading="lazy"></span>
+            <span class="cert-title">ROTC Summer Camp Training MS 3 CY 2023</span>
+            <span class="cert-meta">4RCDG, July 2023</span>
+          </a>
+        </li>
+        <li>
+          <a class="cert" href="assets/web/cert4-full.webp" data-title="Advance ROTC Academic Phase Training MS 31-32 CY 2023">
+            <span class="cert-frame"><img src="assets/web/cert4.webp" width="480" height="360" alt="" loading="lazy"></span>
+            <span class="cert-title">Advance ROTC Academic Phase Training MS 31-32 CY 2023</span>
+            <span class="cert-meta">4RCDG, July 2023</span>
+          </a>
+        </li>
+        <li>
+          <a class="cert" href="assets/web/cert5-full.webp" data-title="Dugong Kapiyu Blood Donation Service">
+            <span class="cert-frame"><img src="assets/web/cert5.webp" width="480" height="306" alt="" loading="lazy"></span>
+            <span class="cert-title">Dugong Kapiyu Blood Donation Service</span>
+            <span class="cert-meta">Red Cross</span>
+          </a>
+        </li>
+        <li>
+          <a class="cert" href="assets/web/cert7-full.webp" data-title="Boto Mo Kinabukasan Mo">
+            <span class="cert-frame"><img src="assets/web/cert7.webp" width="480" height="339" alt="" loading="lazy"></span>
+            <span class="cert-title">Boto Mo Kinabukasan Mo</span>
+            <span class="cert-meta">Aidan Kurt Orig, April 2025</span>
+          </a>
+        </li>
+      </ul>
+      <div class="credly">
+        <h3>Verified badge</h3>
+        <div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="1f07b2e0-7946-434e-9d6c-45d2bd5567e1" data-share-badge-host="https://www.credly.com"></div>
+        <a class="text-link" href="https://www.credly.com/badges/1f07b2e0-7946-434e-9d6c-45d2bd5567e1" target="_blank" rel="noopener">Verify my badge on Credly</a>
+      </div>
+    </section>
 
-      <!-- Project 3: SiclonCyberBot -->
-      <div class="project-card" data-category="robotics">
-        <img src="assets/img/project2.png" alt="SiclonCyberBot" loading="lazy"/>
-        <div class="project-info">
-          <h3>SiclonCyberBot</h3>
-          <p>WiFi-controlled 2WD robot with ESP32, RemoteXY, and ultrasonic obstacle detection.</p>
-          <div class="badges">
-            <span class="badge">ESP32</span>
-            <span class="badge">Arduino</span>
-            <span class="badge">RemoteXY</span>
-            <span class="badge">C++</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/iiCellxx/ESP32-Activity-Progress" target="_blank">
-              <i class="fab fa-github"></i> Code
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- Dataset Section -->
-  <section id="dataset" class="section bg-dark">
-    <h2>Dataset Created By Me</h2>
-    <p>Face Emotion Detection Dataset on Roboflow – My custom collection for AI emotion recognition.</p>
-    <div class="dataset-grid">
-      <div class="dataset-card">
-        <div class="dataset-info">
-          <h3>Face Emotion Detection By Cel Rick D Almario</h3>
-          <p>A high-quality dataset for training emotion detection models. Includes diverse facial expressions captured in real-world conditions, annotated for 7+ emotion classes (e.g., happy, sad, angry, neutral).</p>
-          <ul class="dataset-features">
-            <li><i class="fas fa-images"></i> 10,000+ annotated images</li>
-            <li><i class="fas fa-brain"></i> Compatible with YOLOv8, TensorFlow</li>
-            <li><i class="fas fa-chart-line"></i> High accuracy: mAP@0.5 > 0.85</li>
-            <li><i class="fas fa-download"></i> Ready for download & training</li>
-          </ul>
-          <a href="https://app.roboflow.com/cell-jff2n/face-emotion-detection-by-cel-rick-almario-zemk5/models" target="_blank" class="btn-primary dataset-btn">View on Roboflow</a>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- Skills Section -->
-  <section id="skills" class="section">
-    <h2>Skills & Tools</h2>
-    <div class="skills-grid">
-      <div class="skill-item"><i class="fab fa-js"></i> JavaScript</div>
-      <div class="skill-item"><i class="fab fa-python"></i> Python</div>
-      <div class="skill-item"><i class="fas fa-microchip"></i> ESP32</div>
-      <div class="skill-item"><i class="fas fa-tools"></i> PC Repair</div>
-      <div class="skill-item"><i class="fas fa-hdd"></i> Data Recovery</div>
-      <div class="skill-item"><i class="fas fa-bug"></i> Malware Removal</div>
-      <div class="skill-item"><i class="fab fa-windows"></i> Windows</div>
-      <div class="skill-item"><i class="fab fa-git-alt"></i> Git</div>
-      <div class="skill-item"><i class="fas fa-database"></i> Roboflow</div>
-    </div>
-  </section>
-  <!-- Computer Troubleshooting & Repairing Skills -->
-  <section id="services" class="section bg-dark">
-    <h2>Computer Troubleshooting & Repairing Skills</h2>
-    <p>I fix, upgrade, and optimize PCs – fast, reliable, and affordable.</p>
-    <div class="services-grid">
-      <div class="service-card">
-        <i class="fas fa-hard-drive"></i>
-        <h3>OS Installation</h3>
-        <p>Linux (Ubuntu, Mint) or Windows (7, 10, 11) – clean install with updates.</p>
-      </div>
-      <div class="service-card">
-        <i class="fas fa-copy"></i>
-        <h3>OS Cloning</h3>
-        <p>Clone your old HDD to new SSD in minutes – no data loss.</p>
-      </div>
-      <div class="service-card">
-        <i class="fas fa-download"></i>
-        <h3>Software & Driver Install</h3>
-        <p>Install apps, drivers, browsers, antivirus – everything you need.</p>
-      </div>
-      <div class="service-card">
-        <i class="fas fa-file-word"></i>
-        <h3>Microsoft Office</h3>
-        <p>Office 2019/2021 with safe activator – Word, Excel, PowerPoint.</p>
-      </div>
-      <div class="service-card">
-        <i class="fas fa-headset"></i>
-        <h3>TeamViewer Support</h3>
-        <p>Remote fix via TeamViewer – I control your PC and solve issues live.</p>
-      </div>
-      <div class="service-card">
-        <i class="fas fa-microchip"></i>
-        <h3>SSD & RAM Upgrade</h3>
-        <p>Upgrade to SSD for speed, add RAM for multitasking. I bring parts.</p>
-      </div>
-    </div>
-  </section>
-  <!-- Certifications Section with Slider -->
-  <section id="certifications" class="section bg-dark">
-    <h2>My Certifications</h2>
-    <p>A collection of my professional certifications and achievements.</p>
+    <section class="wrap section contact" id="contact">
+      <h2>Need a PC fixed, or help with an AI or robotics project?</h2>
+      <p><a class="email" href="mailto:almariocelrick@gmail.com">almariocelrick@gmail.com</a></p>
+      <ul class="contact-links">
+        <li><a href="tel:+639391400256">Call 0939 140 0256</a></li>
+        <li><a href="https://github.com/iiCellxx" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/cel-rick-almario-a19593288/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://www.facebook.com/cellrhick/" target="_blank" rel="noopener">Facebook</a></li>
+      </ul>
+    </section>
+  </main>
 
-    <div class="certifications-slider">
-      <button class="slider-btn prev-btn" aria-label="Previous Certificate"><i class="fas fa-chevron-left"></i></button>
-      <button class="slider-btn next-btn" aria-label="Next Certificate"><i class="fas fa-chevron-right"></i></button>
-
-      <div class="certificates-container">
-         <div class="cert-card">
-          <img src="assets/img/IT-Specialist-PYTHON.jpg" alt="IT-Specialist-Python" loading="lazy" />
-          <div class="cert-info">
-            <h3>IT-Specialist-Python</h3>
-            <p>Issued by Certiport, CertNexus, Pearson | April 30, 2026</p>
-          </div>
-        </div>
-         <div class="cert-card">
-          <img src="assets/img/cert10.png" alt="Certificate 10" loading="lazy" />
-          <div class="cert-info">
-            <h3>Introduction To Extended Reality</h3>
-            <p>Issued by DICT Region X | Nov 18, 2025</p>
-          </div>
-          </div>
-         <div class="cert-card">
-          <img src="assets/img/cert9.png" alt="Certificate 9" loading="lazy" />
-          <div class="cert-info">
-            <h3>Data Privacy Awareness</h3>
-            <p>Issued by DICT Region X | Nov 17, 2025</p>
-          </div>
-          </div>
-        <div class="cert-card">
-          <img src="assets/img/cert1.jpg" alt="Certificate 1" loading="lazy" />
-          <div class="cert-info">
-            <h3>CCS Robotics Competition</h3>
-            <p>Issued by CCS Department | July 30, 2025</p>
-          </div>
-          </div>
-          <div class="cert-card">
-          <img src="assets/img/cert6.jpg" alt="Certificate 6" loading="lazy" />
-          <div class="cert-info">
-            <h3>Usage Of AI in Higher Education for Faculty and Students</h3>
-            <p>Issued by Manila Central University | March 2025</p>
-          </div>
-        </div>
-          <div class="cert-card">
-          <img src="assets/img/cert8.png" alt="Certificate 8" loading="lazy" />
-          <div class="cert-info">
-            <h3>AI translations: The Current Trends in AI Translation for Linguistic Accuracy and Cross-Language Communication</h3>
-            <p>Issued by University of San Jose-Recoletos | March 2025</p>
-          </div>
-        </div>
-        <div class="cert-card">
-          <img src="assets/img/cert2.jpg" alt="Certificate 2" loading="lazy" />
-          <div class="cert-info">
-            <h3>Station Champion - Chicken Expert</h3>
-            <p>Issued by Mcdonalds Santacruz | September 2022</p>
-          </div>
-        </div>
-        <div class="cert-card">
-          <img src="assets/img/cert3.jpg" alt="Certificate 3" loading="lazy" />
-          <div class="cert-info">
-            <h3>ROTC Summer Camp Training MS 3 CY 2023</h3>
-            <p>Issued by 4RCDG | July 2023</p>
-          </div>
-        </div>
-        <div class="cert-card">
-          <img src="assets/img/cert4.jpg" alt="Certificate 4" loading="lazy" />
-          <div class="cert-info">
-            <h3>Advance ROTC Academic Phase Training MS 31-32 CY 2023</h3>
-            <p>Issued by 4RCDG | July 2023</p>
-          </div>
-        </div>
-          <div class="cert-card">
-          <img src="assets/img/cert5.jpg" alt="Certificate 5" loading="lazy" />
-          <div class="cert-info">
-            <h3>Dugong Kapiyu Blood Donation Service</h3>
-            <p>Issued by RedCross </p>
-          </div>
-          </div>
-          <div class="cert-card">
-          <img src="assets/img/cert7.png" alt="Certificate 7" loading="lazy" />
-          <div class="cert-info">
-            <h3>Boto Mo Kinabukasan Mo</h3>
-            <p>Issued by Aidan Kurt Orig | April 2025</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-     <div class="slider-dots">
-       <!-- Dots will be generated by JS -->
-     </div>
-   </section>
-  <!-- Badges Section -->
-  <section id="badges" class="section">
-    <h2>Verified Badges</h2>
-    <p>Official digital credentials verified via Credly.</p>
-    <div style="display: flex; justify-content: center; margin-top: 2rem;">
-      <div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="1f07b2e0-7946-434e-9d6c-45d2bd5567e1" data-share-badge-host="https://www.credly.com"></div>
-    </div>
-  </section>
-  <!-- Contact Section -->
-  <section id="contact" class="section bg-dark">
-    <h2>Get in Touch</h2>
-    <p>Need your PC fixed, AI project, or robotics help? Message me!</p>
-    <div class="social-links">
-      <a href="mailto:almariocelrick@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
-      <a href="https://www.linkedin.com/in/cel-rick-almario-a19593288/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-      <a href="https://github.com/iiCellxx" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
-      <a href="https://www.facebook.com/cellrhick/" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
-      <a href="tel:+639391400256" title="Call: 0939 140 0256"><i class="fas fa-phone"></i></a>
-    </div>
-    <p class="contact-info">
-      <i class="fas fa-envelope"></i> <strong>Email:</strong> <a href="mailto:almariocelrick@gmail.com">almariocelrick@gmail.com</a><br>
-      <i class="fas fa-phone"></i> <strong>Phone:</strong> <a href="tel:+639391400256">0939 140 0256</a>
-    </p>
-  </section>
-  <!-- Password Modal -->
-  <div id="cv-modal" class="modal">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h3>Enter Password to View CV</h3>
-        <span class="close">×</span>
-      </div>
-      <div class="modal-body">
-        <input type="password" id="cv-password" placeholder="Password" class="password-input" />
-        <button id="submit-password" class="btn-primary" aria-label="Submit Password">Unlock CV</button>
-        <p class="error-msg" id="error-msg"></p>
-       
-        <p class="contact-owner-msg" id="contact-owner-msg" style="display: none;">
-          <strong>Need access?</strong> Contact me:<br>
-          <a href="mailto:almariocelrick@gmail.com">almariocelrick@gmail.com</a><br>
-          <a href="tel:+639391400256">0939 140 0256</a>
-        </p>
-      </div>
-    </div>
-  </div>
-
-  <!-- Image Viewer Modal -->
-  <div id="image-modal" class="modal">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h3>Certificate View</h3>
-        <span class="close-image" style="float: right; cursor: pointer; font-size: 2rem; line-height: 1;">&times;</span>
-      </div>
-      <div class="modal-body" style="text-align: center; padding: 10px;">
-        <img id="full-image" src="" alt="Full Certificate View" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.5);" />
-      </div>
-    </div>
-  </div>
-
-  <!-- Footer -->
-  <footer>
-    <p>© <span id="year"></span> Cel Rick D Almario. All rights reserved.</p>
+  <footer class="wrap">
+    <p>© <span id="year">2026</span> Cel Rick D Almario. All rights reserved.</p>
   </footer>
-  <script type="text/javascript" async src="//cdn.credly.com/assets/utilities/embed.js"></script>
+
+  <dialog id="cv-modal" aria-labelledby="cv-title">
+    <form id="cv-form" class="dialog-body">
+      <div class="dialog-head">
+        <h2 id="cv-title">Enter the password to get my CV</h2>
+        <button type="button" class="close" data-close>Close</button>
+      </div>
+      <label for="cv-password">Password</label>
+      <input type="password" id="cv-password" autocomplete="off" required aria-describedby="error-msg">
+      <p id="error-msg" role="alert"></p>
+      <p id="contact-owner-msg" hidden>Need access? Email <a href="mailto:almariocelrick@gmail.com">almariocelrick@gmail.com</a> or call <a href="tel:+639391400256">0939 140 0256</a>.</p>
+      <button type="submit" class="btn btn-primary" id="submit-password">Unlock CV</button>
+    </form>
+  </dialog>
+
+  <dialog id="cert-modal" aria-labelledby="cert-modal-title">
+    <div class="dialog-body">
+      <div class="dialog-head">
+        <h2 id="cert-modal-title">Certificate</h2>
+        <button type="button" class="close" data-close>Close</button>
+      </div>
+      <img id="full-image" alt="">
+      <div class="dialog-nav">
+        <button type="button" class="btn" id="cert-prev">Previous</button>
+        <button type="button" class="btn" id="cert-next">Next</button>
+      </div>
+    </div>
+  </dialog>
+
   <script src="js/main.js"></script>
+  <script async src="https://cdn.credly.com/assets/utilities/embed.js"></script>
 </body>
 </html>

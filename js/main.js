@@ -1,341 +1,122 @@
-// Create Star Wars Starfield
-let stars = [];
-let mouseParallaxTick = false;
-let scrollTick = false;
-const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-const scrollProgress = document.querySelector('.scroll-progress');
-const hero = document.querySelector('.hero-content');
+document.documentElement.classList.add('js');
+const $ = (selector) => document.querySelector(selector);
+const $$ = (selector) => document.querySelectorAll(selector);
 
-function createStarfield() {
-  const starfield = document.getElementById('starfield');
-  // Reduce star count further on very small screens for performance
-  const starCount = window.innerWidth < 480 ? 50 : (window.innerWidth < 768 ? 80 : 200);
-  starfield.innerHTML = ''; // Clear existing stars on resize
-  stars = [];
+$('#year').textContent = new Date().getFullYear();
 
-  for (let i = 0; i < starCount; i++) {
-    const star = document.createElement('div');
-    star.className = 'star';
-    
-    const size = Math.random() * 3;
-    const left = Math.random() * 100;
-    const top = Math.random() * 100;
-    const duration = Math.random() * 3 + 2;
-    const delay = Math.random() * 3;
-    
-    star.style.width = size + 'px';
-    star.style.height = size + 'px';
-    star.style.left = left + '%';
-    star.style.top = top + '%';
-    star.style.animationDuration = duration + 's';
-    star.style.animationDelay = delay + 's';
-    
-    starfield.appendChild(star);
-    stars.push({ el: star, x: left, y: top });
-  }
-}
-
-// Optimized Scroll Handler
-function handleScroll() {
-  if (!scrollTick) {
-    window.requestAnimationFrame(() => {
-      const scrollPx = document.documentElement.scrollTop;
-      const winHeightPx = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      
-      // Update Progress Bar
-      if (scrollProgress) {
-        const scrolled = (scrollPx / winHeightPx) * 100;
-        scrollProgress.style.width = scrolled + '%';
-      }
-
-      // Update Hero Parallax
-      if (hero && window.innerWidth >= 768) {
-        hero.style.transform = `translate3d(0, ${scrollPx * 0.5}px, 0)`;
-        hero.style.opacity = Math.max(0, 1 - (scrollPx / 700));
-      }
-
-      scrollTick = false;
-    });
-    scrollTick = true;
-  }
-}
-
-// Interactive Starfield Parallax
-window.addEventListener('mousemove', (e) => {
-  if (isTouchDevice) return; // Skip heavy DOM updates on mobile touch
-
-  if (!mouseParallaxTick) {
-    window.requestAnimationFrame(() => {
-      const moveX = (e.clientX - window.innerWidth / 2) * 0.01;
-      const moveY = (e.clientY - window.innerHeight / 2) * 0.01;
-      
-      stars.forEach(star => {
-        star.el.style.transform = `translate3d(${moveX}px, ${moveY}px, 0)`;
-      });
-      mouseParallaxTick = false;
-    });
-    mouseParallaxTick = true;
-  }
-});
-
-window.addEventListener('scroll', handleScroll, { passive: true });
-
-// Hamburger Menu
-const hamburger = document.querySelector('.hamburger');
-const navMenu = document.querySelector('.nav-menu');
-
-hamburger.addEventListener('click', () => {
-  hamburger.classList.toggle('active');
-  navMenu.classList.toggle('active');
-});
-
-// Close menu on link click
-document.querySelectorAll('.nav-link').forEach(link => {
-  link.addEventListener('click', () => {
-    hamburger.classList.remove('active');
-    navMenu.classList.remove('active');
-  });
-});
-
-// Scroll Animation for Sections
-const observerOptions = {
-  threshold: 0.1,
-  rootMargin: '0px 0px -50px 0px'
+// Theme toggle (follows the device setting until the visitor chooses)
+const themeBtn = $('#theme-toggle');
+const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+const isDark = () => {
+  const chosen = document.documentElement.dataset.theme;
+  return chosen ? chosen === 'dark' : systemDark.matches;
 };
+const labelTheme = () => themeBtn.setAttribute('aria-label', `Switch to ${isDark() ? 'light' : 'dark'} theme`);
+themeBtn.addEventListener('click', () => {
+  const next = isDark() ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem('theme', next); } catch (e) { /* storage unavailable */ }
+  labelTheme();
+});
+systemDark.addEventListener('change', labelTheme);
+labelTheme();
 
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
-    }
-  });
-}, observerOptions);
-
-document.querySelectorAll('.section').forEach(section => {
-  observer.observe(section);
+// Mobile menu
+const menuBtn = $('#menu-toggle');
+const nav = $('#nav');
+const setMenu = (open) => {
+  nav.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', String(open));
+  menuBtn.textContent = open ? 'Close' : 'Menu';
+};
+menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
 });
 
-// Update year
-document.getElementById('year').textContent = new Date().getFullYear();
+// Project filter
+const filterBtns = $$('[data-filter]');
+filterBtns.forEach((btn) => btn.addEventListener('click', () => {
+  filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+  const filter = btn.dataset.filter;
+  $$('.project').forEach((p) => { p.hidden = filter !== 'all' && p.dataset.category !== filter; });
+}));
 
-// Initialize starfield
-createStarfield();
-
-// Smooth scroll for navigation links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', function (e) {
-    e.preventDefault();
-    const target = document.querySelector(this.getAttribute('href'));
-    if (target) {
-      target.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
-      });
-    }
-  });
+// Dialogs: close button and click on the backdrop
+$$('dialog').forEach((dialog) => {
+  dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
 });
 
-// Scroll Progress Bar
-// CV Password Protection
-// SHA-256 hash of "cralmario07"
-const CV_HASH = "5e33d0628e93297a7a51c727038e11a3e5c94d0c7540670868f0290196881c62";
+// Certificate viewer
+const certModal = $('#cert-modal');
+const certLinks = [...$$('.cert')];
+const fullImage = $('#full-image');
+let certIndex = 0;
+const showCert = (index) => {
+  certIndex = (index + certLinks.length) % certLinks.length;
+  const link = certLinks[certIndex];
+  fullImage.src = link.href;
+  fullImage.alt = `Certificate: ${link.dataset.title}`;
+  $('#cert-modal-title').textContent = link.dataset.title;
+};
+certLinks.forEach((link, i) => link.addEventListener('click', (e) => {
+  e.preventDefault();
+  showCert(i);
+  certModal.showModal();
+}));
+$('#cert-prev').addEventListener('click', () => showCert(certIndex - 1));
+$('#cert-next').addEventListener('click', () => showCert(certIndex + 1));
+certModal.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') showCert(certIndex - 1);
+  if (e.key === 'ArrowRight') showCert(certIndex + 1);
+});
 
-async function hashPassword(string) {
-  const utf8 = new TextEncoder().encode(string);
-  const hashBuffer = await crypto.subtle.digest('SHA-256', utf8);
-  const hashArray = Array.from(new Uint8Array(hashBuffer));
-  return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-}
-
+// CV password gate.
+// Note: this only hides the button. The file itself is public in the repository.
+const CV_HASH = '5e33d0628e93297a7a51c727038e11a3e5c94d0c7540670868f0290196881c62';
+const cvModal = $('#cv-modal');
+const passwordInput = $('#cv-password');
+const submitBtn = $('#submit-password');
+const errorMsg = $('#error-msg');
+const contactMsg = $('#contact-owner-msg');
 let failCount = 0;
 
-const cvBtn = document.getElementById('view-cv-btn');
-const modal = document.getElementById('cv-modal');
-const closeBtn = document.querySelector('.close');
-const submitBtn = document.getElementById('submit-password');
-const passwordInput = document.getElementById('cv-password');
-const errorMsg = document.getElementById('error-msg');
-const contactMsg = document.getElementById('contact-owner-msg');
+async function hashPassword(text) {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
 
-// Open modal
-cvBtn.addEventListener('click', () => {
-  modal.style.display = 'block';
-  passwordInput.focus();
+$('#view-cv-btn').addEventListener('click', () => {
+  failCount = 0;
   passwordInput.value = '';
   errorMsg.textContent = '';
-  contactMsg.style.display = 'none';
-  failCount = 0; // Reset on open
-});
-
-// Close modal
-closeBtn.addEventListener('click', () => {
-  modal.style.display = 'none';
-  failCount = 0;
+  contactMsg.hidden = true;
   submitBtn.disabled = false;
-  submitBtn.style.opacity = '1';
   submitBtn.textContent = 'Unlock CV';
+  cvModal.showModal();
+  passwordInput.focus();
 });
 
-// Submit password
-submitBtn.addEventListener('click', async () => {
-  const input = passwordInput.value.trim();
-  const hashedInput = await hashPassword(input);
-  
-  if (hashedInput === CV_HASH) {
-    window.open('assets/CV-ALMARIO.docx', '_blank');
-    modal.style.display = 'none';
-    failCount = 0;
+$('#cv-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (await hashPassword(passwordInput.value.trim()) === CV_HASH) {
+    const link = document.createElement('a');
+    link.href = 'assets/CV-ALMARIO.docx';
+    link.download = 'CV-ALMARIO.docx';
+    link.click();
+    cvModal.close();
+    return;
+  }
+  failCount += 1;
+  if (failCount >= 3) {
+    errorMsg.textContent = 'Too many incorrect attempts.';
+    contactMsg.hidden = false;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Locked';
   } else {
-    failCount++;
-    errorMsg.textContent = `Incorrect password. Attempt ${failCount}/3`;
-    passwordInput.focus();
-    
-    if (failCount >= 3) {
-      errorMsg.textContent = '';
-      contactMsg.style.display = 'block';
-      submitBtn.disabled = true;
-      submitBtn.style.opacity = '0.5';
-      submitBtn.textContent = 'Locked';
-    }
+    errorMsg.textContent = `Incorrect password. Attempt ${failCount} of 3.`;
+    passwordInput.select();
   }
 });
-
-// Enter key
-passwordInput.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter') {
-    submitBtn.click();
-  }
-});
-
-// Close on outside click
-window.addEventListener('click', (e) => {
-  if (e.target === modal) {
-    modal.style.display = 'none';
-    failCount = 0;
-    submitBtn.disabled = false;
-    submitBtn.style.opacity = '1';
-    submitBtn.textContent = 'Unlock CV';
-  }
-});
-
-// Certifications Slider
-const certContainer = document.querySelector('.certificates-container');
-const certCards = certContainer ? certContainer.querySelectorAll('.cert-card') : [];
-const prevBtn = document.querySelector('.prev-btn');
-const nextBtn = document.querySelector('.next-btn');
-const dotsContainer = document.querySelector('.slider-dots');
-
-let currentIndex = 0;
-const totalCards = certCards.length;
-
-// Create dots
-certCards.forEach((_, i) => {
-  const dot = document.createElement('span');
-  dot.classList.add('dot');
-  if (i === 0) dot.classList.add('active');
-  dot.addEventListener('click', () => goToSlide(i));
-  dotsContainer.appendChild(dot);
-});
-
-const dots = document.querySelectorAll('.dot');
-
-function updateSlider() {
-  const card = certCards[0];
-  const cardWidth = card.offsetWidth;
-  const gap = parseInt(window.getComputedStyle(certContainer).gap) || 0;
-  const offset = -currentIndex * (cardWidth + gap);
-  certContainer.style.transform = `translateX(${offset}px)`;
-  
-  dots.forEach((dot, i) => {
-    dot.classList.toggle('active', i === currentIndex);
-  });
-}
-
-function goToSlide(index) {
-  currentIndex = index;
-  updateSlider();
-}
-
-nextBtn.addEventListener('click', () => {
-  currentIndex = (currentIndex + 1) % totalCards;
-  updateSlider();
-});
-
-prevBtn.addEventListener('click', () => {
-  currentIndex = (currentIndex - 1 + totalCards) % totalCards;
-  updateSlider();
-});
-
-// Recalculate slider on resize with debounce
-let resizeTimer;
-window.addEventListener('resize', () => {
-  clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(() => {
-    createStarfield(); // Re-generate stars for new resolution
-    updateSlider();
-  }, 250);
-}); 
-
-// Touch Support for Slider
-let touchStartX = 0;
-let touchEndX = 0;
-
-certContainer.addEventListener('touchstart', e => {
-  touchStartX = e.changedTouches[0].screenX;
-}, { passive: true });
-
-certContainer.addEventListener('touchend', e => {
-  touchEndX = e.changedTouches[0].screenX;
-  if (touchStartX - touchEndX > 50) nextBtn.click();
-  if (touchEndX - touchStartX > 50) prevBtn.click();
-}, { passive: true });
-
-// Project Filtering Logic
-const filterBtns = document.querySelectorAll('.filter-btn');
-const projectCards = document.querySelectorAll('.project-card');
-
-filterBtns.forEach(btn => {
-  btn.addEventListener('click', () => {
-    filterBtns.forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    
-    const filter = btn.getAttribute('data-filter');
-    
-    projectCards.forEach(card => {
-      if (filter === 'all' || card.getAttribute('data-category') === filter) {
-        card.classList.remove('hidden');
-      } else {
-        card.classList.add('hidden');
-      }
-    });
-  });
-});
-
-// Image Viewer Functionality for Certificates
-const imageModal = document.getElementById('image-modal');
-const fullImage = document.getElementById('full-image');
-const closeImage = document.querySelector('.close-image');
-
-document.querySelectorAll('.cert-card img').forEach(img => {
-  img.style.cursor = 'pointer'; // Make it obvious it's clickable
-  img.addEventListener('click', () => {
-    imageModal.style.display = 'block';
-    fullImage.src = img.src;
-  });
-});
-
-closeImage.addEventListener('click', () => {
-  imageModal.style.display = 'none';
-});
-
-window.addEventListener('click', (e) => {
-  if (e.target === imageModal) {
-    imageModal.style.display = 'none';
-  }
-});
-
-// Auto-play (optional)
-// setInterval(() => {
-//   nextBtn.click();
-// }, 5000);
